@@ -1,0 +1,31 @@
+{
+  "nav": {
+    "about": "About Yaku",
+    "services": "Services",
+    "contact": "Contact"
+  },
+  "hero": {
+    "tagline": "Specialized consulting in water and hydraulic engineering",
+    "cta": "Contact us"
+  },
+  "about": {
+    "title": "About Yaku",
+    "mission_label": "Mission",
+    "vision_label": "Vision",
+    "team_label": "Our team"
+  },
+  "services": {
+    "title": "Services"
+  },
+  "contact": {
+    "title": "Contact",
+    "name": "Name",
+    "email": "Email address",
+    "message": "Message",
+    "submit": "Send",
+    "whatsapp": "Message us on WhatsApp",
+    "success": "Message sent successfully!",
+    "error_required": "This field is required.",
+    "error_email": "Invalid email format."
+  }
+}

@@ -1,0 +1,18 @@
+---
+// pages/en/index.astro — Home page (English)
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const t = useTranslations('en');
+---
+
+<Layout
+  title="Yaku — Water & Hydraulic Engineering"
+  description="Specialized consulting in water and hydraulic engineering."
+  lang="en"
+>
+  <Header lang="en" nav={t.nav} />
+  <Hero tagline={t.hero.tagline} cta={t.hero.cta} lang="en" />
+</Layout>

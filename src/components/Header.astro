@@ -1,0 +1,53 @@
+---
+// components/Header.astro — Site navigation with language selector
+// Displays logo and nav links. Language toggle switches between / and /en
+
+interface Props {
+  lang: 'es' | 'en';
+  nav: {
+    about: string;
+    services: string;
+    contact: string;
+  };
+}
+
+const { lang, nav } = Astro.props;
+
+// Alternate language URL — toggle between ES and EN
+const altLang = lang === 'es' ? 'en' : 'es';
+const altHref = lang === 'es' ? '/en' : '/';
+const altLabel = lang === 'es' ? 'EN' : 'ES';
+---
+
+<header class="w-full border-b border-gray-100 bg-white">
+  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href={lang === 'es' ? '/' : '/en'} class="text-xl font-semibold tracking-tight text-slate-800">
+      Yaku
+    </a>
+
+    <!-- Navigation -->
+    <nav class="flex items-center gap-8">
+      <a href={`${lang === 'es' ? '' : '/en'}#about`}
+         class="text-sm text-slate-600 hover:text-sky-600 transition-colors">
+        {nav.about}
+      </a>
+      <a href={`${lang === 'es' ? '' : '/en'}#services`}
+         class="text-sm text-slate-600 hover:text-sky-600 transition-colors">
+        {nav.services}
+      </a>
+      <a href={`${lang === 'es' ? '' : '/en'}#contact`}
+         class="text-sm text-slate-600 hover:text-sky-600 transition-colors">
+        {nav.contact}
+      </a>
+
+      <!-- Language toggle -->
+      <a href={altHref}
+         class="text-sm font-medium text-sky-600 hover:text-sky-700 transition-colors border border-sky-200 rounded px-2 py-0.5">
+        {altLabel}
+      </a>
+    </nav>
+
+  </div>
+</header>

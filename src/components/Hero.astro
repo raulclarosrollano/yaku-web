@@ -1,0 +1,37 @@
+---
+// components/Hero.astro — Hero section (US-01)
+// Displays company name, tagline and CTA button
+
+interface Props {
+  tagline: string;
+  cta: string;
+  lang: 'es' | 'en';
+}
+
+const { tagline, cta, lang } = Astro.props;
+const contactHref = lang === 'es' ? '#contact' : '#contact';
+---
+
+<section class="w-full bg-white">
+  <div class="max-w-5xl mx-auto px-6 py-28 flex flex-col items-start gap-8">
+
+    <!-- Company name -->
+    <div class="flex flex-col gap-2">
+      <span class="text-sm font-medium tracking-widest text-sky-600 uppercase">
+        Yaku
+      </span>
+      <h1 class="text-4xl font-semibold text-slate-800 leading-tight max-w-2xl">
+        {tagline}
+      </h1>
+    </div>
+
+    <!-- CTA button -->
+    <a
+      href={contactHref}
+      class="inline-block bg-sky-600 text-white text-sm font-medium px-6 py-3 rounded hover:bg-sky-700 transition-colors"
+    >
+      {cta}
+    </a>
+
+  </div>
+</section>

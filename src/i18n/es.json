@@ -1,0 +1,31 @@
+{
+  "nav": {
+    "about": "Sobre Yaku",
+    "services": "Servicios",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "tagline": "Consultoría especializada en ingeniería hídrica e hidráulica",
+    "cta": "Contáctanos"
+  },
+  "about": {
+    "title": "Sobre Yaku",
+    "mission_label": "Misión",
+    "vision_label": "Visión",
+    "team_label": "Nuestro equipo"
+  },
+  "services": {
+    "title": "Servicios"
+  },
+  "contact": {
+    "title": "Contacto",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "message": "Mensaje",
+    "submit": "Enviar",
+    "whatsapp": "Escríbenos por WhatsApp",
+    "success": "¡Mensaje enviado correctamente!",
+    "error_required": "Este campo es obligatorio.",
+    "error_email": "El formato del correo no es válido."
+  }
+}

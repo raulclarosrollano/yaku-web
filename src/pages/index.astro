@@ -3,6 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
 import { useTranslations } from '../i18n/utils';
 
 const t = useTranslations('es');
@@ -15,4 +16,15 @@ const t = useTranslations('es');
 >
   <Header lang="es" nav={t.nav} />
   <Hero tagline={t.hero.tagline} cta={t.hero.cta} lang="es" />
+  <About
+    title={t.about.title}
+    missionLabel={t.about.mission_label}
+    mission={t.about.mission}
+    visionLabel={t.about.vision_label}
+    vision={t.about.vision}
+    valuesLabel={t.about.values_label}
+    values={t.about.values}
+    teamLabel={t.about.team_label}
+    team={t.about.team}
+  />
 </Layout>

@@ -1,0 +1,115 @@
+---
+// components/About.astro — About section (US-03 / SCRUM-4)
+// Displays mission, vision, values and team members
+
+interface TeamMember {
+  name: string;
+  role: string;
+  bio: string;
+}
+
+interface Props {
+  title: string;
+  missionLabel: string;
+  mission: string;
+  visionLabel: string;
+  vision: string;
+  valuesLabel: string;
+  values: string[];
+  teamLabel: string;
+  team: TeamMember[];
+}
+
+const {
+  title,
+  missionLabel,
+  mission,
+  visionLabel,
+  vision,
+  valuesLabel,
+  values,
+  teamLabel,
+  team,
+} = Astro.props;
+---
+
+<section id="about" class="w-full bg-slate-50 py-24">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <!-- Section title -->
+    <h2 class="text-2xl font-semibold text-slate-800 mb-16">
+      {title}
+    </h2>
+
+    <!-- Mission, Vision, Values grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-20">
+
+      <!-- Mission -->
+      <div class="flex flex-col gap-3">
+        <span class="text-xs font-semibold tracking-widest text-sky-600 uppercase">
+          {missionLabel}
+        </span>
+        <p class="text-slate-700 text-sm leading-relaxed">
+          {mission}
+        </p>
+      </div>
+
+      <!-- Vision -->
+      <div class="flex flex-col gap-3">
+        <span class="text-xs font-semibold tracking-widest text-sky-600 uppercase">
+          {visionLabel}
+        </span>
+        <p class="text-slate-700 text-sm leading-relaxed">
+          {vision}
+        </p>
+      </div>
+
+      <!-- Values -->
+      <div class="flex flex-col gap-3">
+        <span class="text-xs font-semibold tracking-widest text-sky-600 uppercase">
+          {valuesLabel}
+        </span>
+        <ul class="flex flex-col gap-1">
+          {values.map((value) => (
+            <li class="text-slate-700 text-sm">— {value}</li>
+          ))}
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Team -->
+    <div class="flex flex-col gap-8">
+      <span class="text-xs font-semibold tracking-widest text-sky-600 uppercase">
+        {teamLabel}
+      </span>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {team.map((member) => (
+          <div class="flex flex-col gap-4">
+
+            <!-- Avatar placeholder -->
+            <div class="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center">
+              <span class="text-slate-400 text-xl font-medium">
+                {member.name.charAt(member.name.indexOf(' ') + 1)}
+              </span>
+            </div>
+
+            <!-- Member info -->
+            <div class="flex flex-col gap-1">
+              <span class="text-sm font-semibold text-slate-800">{member.name}</span>
+              <span class="text-xs text-sky-600 font-medium">{member.role}</span>
+            </div>
+
+            <!-- Bio -->
+            <p class="text-slate-600 text-sm leading-relaxed">
+              {member.bio}
+            </p>
+
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>

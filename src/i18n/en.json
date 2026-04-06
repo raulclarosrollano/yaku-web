@@ -11,8 +11,19 @@
   "about": {
     "title": "About Yaku",
     "mission_label": "Mission",
+    "mission": "To complete hydraulics and hydrology projects with the highest technical and scientific rigor.",
     "vision_label": "Vision",
-    "team_label": "Our team"
+    "vision": "To become a leading company in the design of hydraulic and water projects in the Latin American region.",
+    "values_label": "Values",
+    "values": ["Quality", "Ethics", "Professionalism"],
+    "team_label": "Our team",
+    "team": [
+      {
+        "name": "Eng. Carlos Achá",
+        "role": "Water Resources Specialist",
+        "bio": "Engineer specialized in the management and design of water resource systems with extensive experience in consulting projects across Latin America."
+      }
+    ]
   },
   "services": {
     "title": "Services"

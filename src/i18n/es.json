@@ -11,8 +11,19 @@
   "about": {
     "title": "Sobre Yaku",
     "mission_label": "Misión",
+    "mission": "Completar proyectos de hidráulica e hidrología con el mayor rigor técnico y científico.",
     "vision_label": "Visión",
-    "team_label": "Nuestro equipo"
+    "vision": "Ser una empresa líder en el diseño de proyectos hidráulicos e hídricos en la región latinoamericana.",
+    "values_label": "Valores",
+    "values": ["Calidad", "Ética", "Profesionalidad"],
+    "team_label": "Nuestro equipo",
+    "team": [
+      {
+        "name": "Ing. Carlos Achá",
+        "role": "Especialista en Recursos Hídricos",
+        "bio": "Ingeniero especializado en la gestión y diseño de sistemas de recursos hídricos con amplia experiencia en proyectos de consultoría en Latinoamérica."
+      }
+    ]
   },
   "services": {
     "title": "Servicios"

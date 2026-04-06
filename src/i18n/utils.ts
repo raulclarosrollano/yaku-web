@@ -6,6 +6,12 @@ import en from './en.json';
 
 export type Lang = 'es' | 'en';
 
+export type TeamMember = {
+  name: string;
+  role: string;
+  bio: string;
+};
+
 const translations = { es, en };
 
 export function getLang(url: URL): Lang {

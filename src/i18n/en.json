@@ -26,7 +26,17 @@
     ]
   },
   "services": {
-    "title": "Services"
+    "title": "Services",
+    "items": [
+      {
+        "name": "Water Resources Studies",
+        "description": "Processing of streamflow and rainfall data. Categorization of water resource sources."
+      },
+      {
+        "name": "Hydraulic Works Design",
+        "description": "Design of structures for the control and management of water resources, including structural and financial calculations."
+      }
+    ]
   },
   "contact": {
     "title": "Contact",

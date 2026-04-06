@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
 import About from '../../components/About.astro';
+import Services from '../../components/Services.astro';
 import { useTranslations } from '../../i18n/utils';
 
 const t = useTranslations('en');
@@ -27,4 +28,5 @@ const t = useTranslations('en');
     teamLabel={t.about.team_label}
     team={t.about.team}
   />
+  <Services title={t.services.title} items={t.services.items} />
 </Layout>

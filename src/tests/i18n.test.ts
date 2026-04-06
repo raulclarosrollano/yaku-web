@@ -1,4 +1,4 @@
-// tests/i18n.test.ts — Unit tests for i18n utility (SCRUM-2, SCRUM-3, SCRUM-4)
+// tests/i18n.test.ts — Unit tests for i18n utility (SCRUM-2, SCRUM-3, SCRUM-4, SCRUM-5)
 // Verifies language detection, translation loading and content integrity
 
 import { describe, it, expect } from 'vitest';
@@ -157,6 +157,64 @@ describe('useTranslations - About - English', () => {
   });
 });
 
+// ─── Services translations — SCRUM-5 ─────────────────────────────────────────
+
+describe('useTranslations - Services - Spanish', () => {
+  const t = useTranslations('es');
+
+  it('loads services title in Spanish', () => {
+    expect(t.services.title).toBe('Servicios');
+  });
+
+  it('loads services items array with at least 2 items', () => {
+    expect(Array.isArray(t.services.items)).toBe(true);
+    expect(t.services.items.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('each service item has name and description in Spanish', () => {
+    t.services.items.forEach((item) => {
+      expect(item.name).toBeTruthy();
+      expect(item.description).toBeTruthy();
+    });
+  });
+
+  it('loads Estudios Hídricos as first service', () => {
+    expect(t.services.items[0].name).toBe('Estudios Hídricos');
+  });
+
+  it('loads Diseño de Obras Hidráulicas as second service', () => {
+    expect(t.services.items[1].name).toBe('Diseño de Obras Hidráulicas');
+  });
+});
+
+describe('useTranslations - Services - English', () => {
+  const t = useTranslations('en');
+
+  it('loads services title in English', () => {
+    expect(t.services.title).toBe('Services');
+  });
+
+  it('loads services items array with at least 2 items', () => {
+    expect(Array.isArray(t.services.items)).toBe(true);
+    expect(t.services.items.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('each service item has name and description in English', () => {
+    t.services.items.forEach((item) => {
+      expect(item.name).toBeTruthy();
+      expect(item.description).toBeTruthy();
+    });
+  });
+
+  it('loads Water Resources Studies as first service', () => {
+    expect(t.services.items[0].name).toBe('Water Resources Studies');
+  });
+
+  it('loads Hydraulic Works Design as second service', () => {
+    expect(t.services.items[1].name).toBe('Hydraulic Works Design');
+  });
+});
+
 // ─── Language independence ────────────────────────────────────────────────────
 
 describe('useTranslations - language independence', () => {
@@ -181,6 +239,14 @@ describe('useTranslations - language independence', () => {
 
   it('Spanish and English team member roles are different', () => {
     expect(es.about.team[0].role).not.toBe(en.about.team[0].role);
+  });
+
+  it('Spanish and English service names are different', () => {
+    expect(es.services.items[0].name).not.toBe(en.services.items[0].name);
+  });
+
+  it('Spanish and English service descriptions are different', () => {
+    expect(es.services.items[0].description).not.toBe(en.services.items[0].description);
   });
 });
 

@@ -1,0 +1,53 @@
+---
+// components/Services.astro — Services section (US-04 / SCRUM-5)
+// Displays list of services with name and description
+
+interface ServiceItem {
+  name: string;
+  description: string;
+}
+
+interface Props {
+  title: string;
+  items: ServiceItem[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section id="services" class="w-full bg-white py-24">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <!-- Section title -->
+    <h2 class="text-2xl font-semibold text-slate-800 mb-16">
+      {title}
+    </h2>
+
+    <!-- Services grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {items.map((service) => (
+        <div class="flex flex-col gap-4 border border-slate-100 rounded-lg p-8">
+
+          <!-- Service icon placeholder -->
+          <div class="w-10 h-10 rounded bg-sky-50 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.36-.71.71M5.64 18.36l-.71.71m12.73 0-.71-.71M5.64 5.64l-.71-.71M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7z" />
+            </svg>
+          </div>
+
+          <!-- Service name -->
+          <h3 class="text-base font-semibold text-slate-800">
+            {service.name}
+          </h3>
+
+          <!-- Service description -->
+          <p class="text-sm text-slate-600 leading-relaxed">
+            {service.description}
+          </p>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

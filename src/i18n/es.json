@@ -26,7 +26,17 @@
     ]
   },
   "services": {
-    "title": "Servicios"
+    "title": "Servicios",
+    "items": [
+      {
+        "name": "Estudios Hídricos",
+        "description": "Procesamiento de información de caudales y lluvias. Categorización de fuentes de recursos hídricos."
+      },
+      {
+        "name": "Diseño de Obras Hidráulicas",
+        "description": "Diseño de estructuras para control y manejo de recursos hídricos, cálculo estructural y financiero de las obras."
+      }
+    ]
   },
   "contact": {
     "title": "Contacto",

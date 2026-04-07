@@ -40,12 +40,15 @@
   },
   "contact": {
     "title": "Contacto",
+    "subtitle": "¿Tienes un proyecto en mente? Escríbenos y te respondemos a la brevedad.",
     "name": "Nombre",
     "email": "Correo electrónico",
     "message": "Mensaje",
-    "submit": "Enviar",
+    "submit": "Enviar mensaje",
     "whatsapp": "Escríbenos por WhatsApp",
-    "success": "¡Mensaje enviado correctamente!",
+    "email_label": "Correo electrónico",
+    "email_value": "raul.claros.rollano@gmail.com",
+    "success": "¡Mensaje enviado correctamente! Te responderemos pronto.",
     "error_required": "Este campo es obligatorio.",
     "error_email": "El formato del correo no es válido."
   }

@@ -40,12 +40,15 @@
   },
   "contact": {
     "title": "Contact",
+    "subtitle": "Have a project in mind? Write to us and we will get back to you shortly.",
     "name": "Name",
     "email": "Email address",
     "message": "Message",
-    "submit": "Send",
+    "submit": "Send message",
     "whatsapp": "Message us on WhatsApp",
-    "success": "Message sent successfully!",
+    "email_label": "Email address",
+    "email_value": "raul.claros.rollano@gmail.com",
+    "success": "Message sent successfully! We will get back to you soon.",
     "error_required": "This field is required.",
     "error_email": "Invalid email format."
   }

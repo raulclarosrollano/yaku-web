@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Services from '../components/Services.astro';
+import Contact from '../components/Contact.astro';
 import { useTranslations } from '../i18n/utils';
 
 const t = useTranslations('es');
@@ -29,4 +30,19 @@ const t = useTranslations('es');
     team={t.about.team}
   />
   <Services title={t.services.title} items={t.services.items} />
+  <Contact
+    title={t.contact.title}
+    subtitle={t.contact.subtitle}
+    namePlaceholder={t.contact.name}
+    emailPlaceholder={t.contact.email}
+    messagePlaceholder={t.contact.message}
+    submitLabel={t.contact.submit}
+    whatsappLabel={t.contact.whatsapp}
+    emailLabel={t.contact.email_label}
+    emailValue={t.contact.email_value}
+    successMessage={t.contact.success}
+    errorRequired={t.contact.error_required}
+    errorEmail={t.contact.error_email}
+    lang="es"
+  />
 </Layout>

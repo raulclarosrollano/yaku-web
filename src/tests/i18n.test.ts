@@ -1,5 +1,5 @@
-// tests/i18n.test.ts — Unit tests for i18n utility (SCRUM-2, SCRUM-3, SCRUM-4, SCRUM-5)
-// Verifies language detection, translation loading and content integrity
+// tests/i18n.test.ts — Unit tests for i18n utility
+// SCRUM-2, SCRUM-3, SCRUM-4, SCRUM-5, SCRUM-6, SCRUM-7, SCRUM-8
 
 import { describe, it, expect } from 'vitest';
 import { getLang, useTranslations } from '../i18n/utils';
@@ -28,39 +28,24 @@ describe('getLang', () => {
   });
 });
 
-// ─── Hero translations ────────────────────────────────────────────────────────
+// ─── Hero ─────────────────────────────────────────────────────────────────────
 
 describe('useTranslations - Hero - Spanish', () => {
   const t = useTranslations('es');
-
-  it('loads hero tagline in Spanish', () => {
-    expect(t.hero.tagline).toBeTruthy();
-    expect(typeof t.hero.tagline).toBe('string');
-  });
-
-  it('loads hero CTA in Spanish', () => {
-    expect(t.hero.cta).toBe('Contáctanos');
-  });
+  it('loads hero tagline in Spanish', () => { expect(t.hero.tagline).toBeTruthy(); });
+  it('loads hero CTA in Spanish', () => { expect(t.hero.cta).toBe('Contáctanos'); });
 });
 
 describe('useTranslations - Hero - English', () => {
   const t = useTranslations('en');
-
-  it('loads hero tagline in English', () => {
-    expect(t.hero.tagline).toBeTruthy();
-    expect(typeof t.hero.tagline).toBe('string');
-  });
-
-  it('loads hero CTA in English', () => {
-    expect(t.hero.cta).toBe('Contact us');
-  });
+  it('loads hero tagline in English', () => { expect(t.hero.tagline).toBeTruthy(); });
+  it('loads hero CTA in English', () => { expect(t.hero.cta).toBe('Contact us'); });
 });
 
-// ─── Nav translations ─────────────────────────────────────────────────────────
+// ─── Nav ──────────────────────────────────────────────────────────────────────
 
 describe('useTranslations - Nav - Spanish', () => {
   const t = useTranslations('es');
-
   it('loads all nav links in Spanish', () => {
     expect(t.nav.about).toBeTruthy();
     expect(t.nav.services).toBeTruthy();
@@ -70,7 +55,6 @@ describe('useTranslations - Nav - Spanish', () => {
 
 describe('useTranslations - Nav - English', () => {
   const t = useTranslations('en');
-
   it('loads all nav links in English', () => {
     expect(t.nav.about).toBeTruthy();
     expect(t.nav.services).toBeTruthy();
@@ -78,140 +62,126 @@ describe('useTranslations - Nav - English', () => {
   });
 });
 
-// ─── About translations — SCRUM-4 ────────────────────────────────────────────
+// ─── About — SCRUM-4 ──────────────────────────────────────────────────────────
 
 describe('useTranslations - About - Spanish', () => {
   const t = useTranslations('es');
-
-  it('loads mission in Spanish', () => {
-    expect(t.about.mission).toBeTruthy();
-    expect(typeof t.about.mission).toBe('string');
-  });
-
-  it('loads vision in Spanish', () => {
-    expect(t.about.vision).toBeTruthy();
-    expect(typeof t.about.vision).toBe('string');
-  });
-
-  it('loads values array in Spanish with at least one item', () => {
-    expect(Array.isArray(t.about.values)).toBe(true);
-    expect(t.about.values.length).toBeGreaterThan(0);
-  });
-
-  it('loads all three values in Spanish', () => {
+  it('loads mission', () => { expect(t.about.mission).toBeTruthy(); });
+  it('loads vision', () => { expect(t.about.vision).toBeTruthy(); });
+  it('loads values array with at least one item', () => { expect(t.about.values.length).toBeGreaterThan(0); });
+  it('loads all three values', () => {
     expect(t.about.values).toContain('Calidad');
     expect(t.about.values).toContain('Ética');
     expect(t.about.values).toContain('Profesionalidad');
   });
-
-  it('loads team array with at least one member', () => {
-    expect(Array.isArray(t.about.team)).toBe(true);
-    expect(t.about.team.length).toBeGreaterThan(0);
+  it('loads team with at least one member', () => { expect(t.about.team.length).toBeGreaterThan(0); });
+  it('team member has name, role and bio', () => {
+    expect(t.about.team[0].name).toBeTruthy();
+    expect(t.about.team[0].role).toBeTruthy();
+    expect(t.about.team[0].bio).toBeTruthy();
   });
-
-  it('loads team member with name, role and bio in Spanish', () => {
-    const member = t.about.team[0];
-    expect(member.name).toBeTruthy();
-    expect(member.role).toBeTruthy();
-    expect(member.bio).toBeTruthy();
-  });
-
-  it('loads correct team member name', () => {
-    expect(t.about.team[0].name).toBe('Ing. Carlos Achá');
-  });
+  it('team member name is correct', () => { expect(t.about.team[0].name).toBe('Ing. Carlos Achá'); });
 });
 
 describe('useTranslations - About - English', () => {
   const t = useTranslations('en');
-
-  it('loads mission in English', () => {
-    expect(t.about.mission).toBeTruthy();
-    expect(typeof t.about.mission).toBe('string');
-  });
-
-  it('loads vision in English', () => {
-    expect(t.about.vision).toBeTruthy();
-    expect(typeof t.about.vision).toBe('string');
-  });
-
-  it('loads values array in English with at least one item', () => {
-    expect(Array.isArray(t.about.values)).toBe(true);
-    expect(t.about.values.length).toBeGreaterThan(0);
-  });
-
-  it('loads all three values in English', () => {
+  it('loads mission', () => { expect(t.about.mission).toBeTruthy(); });
+  it('loads vision', () => { expect(t.about.vision).toBeTruthy(); });
+  it('loads values array with at least one item', () => { expect(t.about.values.length).toBeGreaterThan(0); });
+  it('loads all three values', () => {
     expect(t.about.values).toContain('Quality');
     expect(t.about.values).toContain('Ethics');
     expect(t.about.values).toContain('Professionalism');
   });
-
-  it('loads team member with name, role and bio in English', () => {
-    const member = t.about.team[0];
-    expect(member.name).toBeTruthy();
-    expect(member.role).toBeTruthy();
-    expect(member.bio).toBeTruthy();
+  it('team member has name, role and bio', () => {
+    expect(t.about.team[0].name).toBeTruthy();
+    expect(t.about.team[0].role).toBeTruthy();
+    expect(t.about.team[0].bio).toBeTruthy();
   });
-
-  it('team member role is translated to English', () => {
-    expect(t.about.team[0].role).toBe('Water Resources Specialist');
-  });
+  it('team member role is translated', () => { expect(t.about.team[0].role).toBe('Water Resources Specialist'); });
 });
 
-// ─── Services translations — SCRUM-5 ─────────────────────────────────────────
+// ─── Services — SCRUM-5 ───────────────────────────────────────────────────────
 
 describe('useTranslations - Services - Spanish', () => {
   const t = useTranslations('es');
-
-  it('loads services title in Spanish', () => {
-    expect(t.services.title).toBe('Servicios');
-  });
-
-  it('loads services items array with at least 2 items', () => {
-    expect(Array.isArray(t.services.items)).toBe(true);
-    expect(t.services.items.length).toBeGreaterThanOrEqual(2);
-  });
-
-  it('each service item has name and description in Spanish', () => {
+  it('loads services title', () => { expect(t.services.title).toBe('Servicios'); });
+  it('loads at least 2 service items', () => { expect(t.services.items.length).toBeGreaterThanOrEqual(2); });
+  it('each item has name and description', () => {
     t.services.items.forEach((item) => {
       expect(item.name).toBeTruthy();
       expect(item.description).toBeTruthy();
     });
   });
-
-  it('loads Estudios Hídricos as first service', () => {
-    expect(t.services.items[0].name).toBe('Estudios Hídricos');
-  });
-
-  it('loads Diseño de Obras Hidráulicas as second service', () => {
-    expect(t.services.items[1].name).toBe('Diseño de Obras Hidráulicas');
-  });
+  it('first service is Estudios Hídricos', () => { expect(t.services.items[0].name).toBe('Estudios Hídricos'); });
+  it('second service is Diseño de Obras Hidráulicas', () => { expect(t.services.items[1].name).toBe('Diseño de Obras Hidráulicas'); });
 });
 
 describe('useTranslations - Services - English', () => {
   const t = useTranslations('en');
-
-  it('loads services title in English', () => {
-    expect(t.services.title).toBe('Services');
-  });
-
-  it('loads services items array with at least 2 items', () => {
-    expect(Array.isArray(t.services.items)).toBe(true);
-    expect(t.services.items.length).toBeGreaterThanOrEqual(2);
-  });
-
-  it('each service item has name and description in English', () => {
+  it('loads services title', () => { expect(t.services.title).toBe('Services'); });
+  it('loads at least 2 service items', () => { expect(t.services.items.length).toBeGreaterThanOrEqual(2); });
+  it('each item has name and description', () => {
     t.services.items.forEach((item) => {
       expect(item.name).toBeTruthy();
       expect(item.description).toBeTruthy();
     });
   });
+  it('first service is Water Resources Studies', () => { expect(t.services.items[0].name).toBe('Water Resources Studies'); });
+  it('second service is Hydraulic Works Design', () => { expect(t.services.items[1].name).toBe('Hydraulic Works Design'); });
+});
 
-  it('loads Water Resources Studies as first service', () => {
-    expect(t.services.items[0].name).toBe('Water Resources Studies');
+// ─── Contact — SCRUM-6, SCRUM-7, SCRUM-8 ─────────────────────────────────────
+
+describe('useTranslations - Contact - Spanish', () => {
+  const t = useTranslations('es');
+
+  it('loads contact title', () => { expect(t.contact.title).toBe('Contacto'); });
+  it('loads contact subtitle', () => { expect(t.contact.subtitle).toBeTruthy(); });
+
+  // SCRUM-6 — Form labels
+  it('loads name label', () => { expect(t.contact.name).toBeTruthy(); });
+  it('loads email label', () => { expect(t.contact.email).toBeTruthy(); });
+  it('loads message label', () => { expect(t.contact.message).toBeTruthy(); });
+  it('loads submit label', () => { expect(t.contact.submit).toBeTruthy(); });
+  it('loads success message', () => { expect(t.contact.success).toBeTruthy(); });
+  it('loads required error message', () => { expect(t.contact.error_required).toBeTruthy(); });
+  it('loads email format error message', () => { expect(t.contact.error_email).toBeTruthy(); });
+
+  // SCRUM-7 — WhatsApp
+  it('loads whatsapp label', () => { expect(t.contact.whatsapp).toBeTruthy(); });
+
+  // SCRUM-8 — Visible email
+  it('loads email value', () => { expect(t.contact.email_value).toBe('raul.claros.rollano@gmail.com'); });
+  it('email value is a valid email format', () => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    expect(emailRegex.test(t.contact.email_value)).toBe(true);
   });
+});
 
-  it('loads Hydraulic Works Design as second service', () => {
-    expect(t.services.items[1].name).toBe('Hydraulic Works Design');
+describe('useTranslations - Contact - English', () => {
+  const t = useTranslations('en');
+
+  it('loads contact title', () => { expect(t.contact.title).toBe('Contact'); });
+  it('loads contact subtitle', () => { expect(t.contact.subtitle).toBeTruthy(); });
+
+  // SCRUM-6 — Form labels
+  it('loads name label', () => { expect(t.contact.name).toBeTruthy(); });
+  it('loads email label', () => { expect(t.contact.email).toBeTruthy(); });
+  it('loads message label', () => { expect(t.contact.message).toBeTruthy(); });
+  it('loads submit label', () => { expect(t.contact.submit).toBeTruthy(); });
+  it('loads success message', () => { expect(t.contact.success).toBeTruthy(); });
+  it('loads required error message', () => { expect(t.contact.error_required).toBeTruthy(); });
+  it('loads email format error message', () => { expect(t.contact.error_email).toBeTruthy(); });
+
+  // SCRUM-7 — WhatsApp
+  it('loads whatsapp label', () => { expect(t.contact.whatsapp).toBeTruthy(); });
+
+  // SCRUM-8 — Visible email
+  it('loads email value', () => { expect(t.contact.email_value).toBe('raul.claros.rollano@gmail.com'); });
+  it('email value is a valid email format', () => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    expect(emailRegex.test(t.contact.email_value)).toBe(true);
   });
 });
 
@@ -221,55 +191,18 @@ describe('useTranslations - language independence', () => {
   const es = useTranslations('es');
   const en = useTranslations('en');
 
-  it('Spanish and English taglines are different', () => {
-    expect(es.hero.tagline).not.toBe(en.hero.tagline);
-  });
-
-  it('Spanish and English CTAs are different', () => {
-    expect(es.hero.cta).not.toBe(en.hero.cta);
-  });
-
-  it('Spanish and English missions are different', () => {
-    expect(es.about.mission).not.toBe(en.about.mission);
-  });
-
-  it('Spanish and English values are different', () => {
-    expect(es.about.values[0]).not.toBe(en.about.values[0]);
-  });
-
-  it('Spanish and English team member roles are different', () => {
-    expect(es.about.team[0].role).not.toBe(en.about.team[0].role);
-  });
-
-  it('Spanish and English service names are different', () => {
-    expect(es.services.items[0].name).not.toBe(en.services.items[0].name);
-  });
-
-  it('Spanish and English service descriptions are different', () => {
-    expect(es.services.items[0].description).not.toBe(en.services.items[0].description);
-  });
-});
-
-// ─── Contact translations ─────────────────────────────────────────────────────
-
-describe('useTranslations - Contact - Spanish', () => {
-  const t = useTranslations('es');
-
-  it('loads all contact form labels in Spanish', () => {
-    expect(t.contact.name).toBeTruthy();
-    expect(t.contact.email).toBeTruthy();
-    expect(t.contact.message).toBeTruthy();
-    expect(t.contact.submit).toBeTruthy();
-  });
-});
-
-describe('useTranslations - Contact - English', () => {
-  const t = useTranslations('en');
-
-  it('loads all contact form labels in English', () => {
-    expect(t.contact.name).toBeTruthy();
-    expect(t.contact.email).toBeTruthy();
-    expect(t.contact.message).toBeTruthy();
-    expect(t.contact.submit).toBeTruthy();
+  it('hero taglines differ', () => { expect(es.hero.tagline).not.toBe(en.hero.tagline); });
+  it('hero CTAs differ', () => { expect(es.hero.cta).not.toBe(en.hero.cta); });
+  it('missions differ', () => { expect(es.about.mission).not.toBe(en.about.mission); });
+  it('values differ', () => { expect(es.about.values[0]).not.toBe(en.about.values[0]); });
+  it('team roles differ', () => { expect(es.about.team[0].role).not.toBe(en.about.team[0].role); });
+  it('service names differ', () => { expect(es.services.items[0].name).not.toBe(en.services.items[0].name); });
+  it('service descriptions differ', () => { expect(es.services.items[0].description).not.toBe(en.services.items[0].description); });
+  it('contact titles differ', () => { expect(es.contact.title).not.toBe(en.contact.title); });
+  it('contact subtitles differ', () => { expect(es.contact.subtitle).not.toBe(en.contact.subtitle); });
+  it('whatsapp labels differ', () => { expect(es.contact.whatsapp).not.toBe(en.contact.whatsapp); });
+  it('email value is the same in both languages', () => {
+    // Email address should be identical regardless of language
+    expect(es.contact.email_value).toBe(en.contact.email_value);
   });
 });
